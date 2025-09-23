@@ -1,14 +1,17 @@
-"use client"
+'use client'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { AlertCircle, ArrowLeft } from "lucide-react"
+import { AlertCircle, ArrowLeft, MailIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 
 export default function verificarEmail(){
     const router = useRouter();
     return(
         <Card className="min-w-xs lg:min-w-sm">
-            <CardHeader>
+            <CardHeader className="flex flex-col gap-3 items-center">
+                <div className="bg-purple-100 text-purple-600 p-4 rounded-full">
+                    <MailIcon className="size-12"/>
+                </div>
                 <CardTitle>Chequea tu Email</CardTitle>
                 <CardDescription>
                     Enviamos un link de notificación a tu correo.

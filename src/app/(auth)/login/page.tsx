@@ -3,9 +3,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { signIn } from "@/lib/auth";
+import { auth, signIn } from "@/lib/auth";
 
-export default function LoginPage(){
+
+export default async function LoginPage(){
+    const sesion = await auth();
+    console.log(sesion);
+    
     return(
         <Card className="max-w-sm min-w-xs lg:min-w-sm">
             <CardHeader>
@@ -17,9 +21,9 @@ export default function LoginPage(){
             <CardContent>
                 <form 
                     className="grid gap-6"
-                    action={async(formdata)=>{
+                    action={async (formData)=>{
                         "use server"
-                        await signIn("resend",formdata)                        
+                        await signIn("resend", formData)                        
                     }}
                 >
                     <div className="grid gap-2">
