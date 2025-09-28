@@ -17,10 +17,15 @@ export async function PaginaProtegida(){
 
 export async function PaginaDesprotegida() {
     const sesion = await auth();
+        if (sesion) {
+            if(!sesion.user.nombre || !sesion.user.apellido || !sesion.user.divisa){
+                redirect('/onboarding')
+            }else {
 
-    if (sesion) {
+            }
         redirect('/dashboard')
-    }
+        }
+    
 
     return <></>
 }

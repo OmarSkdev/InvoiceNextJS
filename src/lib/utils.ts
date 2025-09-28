@@ -10,3 +10,5 @@ export const divisaOpcion = {
   EUR: '€',
   USD: 'US$'
 };
+
+export type TDivisaKey = keyof typeof divisaOpcion;
