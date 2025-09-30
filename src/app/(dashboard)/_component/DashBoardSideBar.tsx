@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import { BookAIcon, LayoutDashboardIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import PerfilUsuarioDashboard from "./PerfilUsuarioDashboard";
 import React from "react";
 
 export default function DashboardSidebar({children} : {children : React.ReactNode}){

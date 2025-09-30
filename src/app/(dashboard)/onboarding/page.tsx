@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { divisaOpcion } from "@/lib/utils";
 import { onboardingSchema } from "@/lib/zodSchema";
 import { zodResolver } from "@hookform/resolvers/zod/dist/zod.js";
+import { useRouter } from "next/navigation";
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -25,8 +26,25 @@ export default function OnboardingPage() {
     });
 
     const [isLoading,setIsLoading] = useState<boolean>(false);
+    const router = useRouter();
 
-    const onSubmit = (data : z.infer<typeof onboardingSchema>) => {
+    const onSubmit = async(data : z.infer<typeof onboardingSchema>) => {
+        try {
+            setIsLoading(true)
+            const respuesta = await fetch('/api/user',{
+                method: 'put',
+                body: JSON.stringify(data)
+            })
+            const respuestaData = await respuesta.json()
+
+            if(respuesta.status === 200){
+                router.push('/dashboard')
+            }
+        } catch (error) {
+            console.log(error);            
+        }finally{
+            setIsLoading(false)
+        }
         console.log(data)
     }
 
